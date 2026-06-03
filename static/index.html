@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Builder</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234285F4'/><path d='M8 10h6v6H8zM18 10h6v6h-6zM13 16l5 0' stroke='white' stroke-width='2' fill='none'/><rect x='13' y='20' width='6' height='5' rx='1' fill='white' opacity='.6'/></svg>">
+</head>
+<body>
+
+<!-- ═══ Topbar ═══ -->
+<header id="topbar">
+    <div class="logo">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <rect width="30" height="30" rx="7" fill="#4285F4"/>
+            <rect x="5" y="7" width="8" height="7" rx="1.5" fill="white"/>
+            <rect x="17" y="7" width="8" height="7" rx="1.5" fill="white" opacity=".7"/>
+            <rect x="11" y="19" width="8" height="5" rx="1.5" fill="white" opacity=".5"/>
+            <path d="M13 14 L17 10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Roadmap Builder
+    </div>
+    <input class="roadmap-name" id="roadmapName" placeholder="Untitled Roadmap" value="Untitled Roadmap" spellcheck="false">
+    <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" id="btnHelp" title="Usage Guide">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M6 6.5a2 2 0 1 1 2.5 1.93V10"/><circle cx="8" cy="12" r=".5" fill="currentColor"/></svg>
+            Help
+        </button>
+        <button class="btn btn-outline btn-sm" id="btnLoad">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14h10M8 3v8M5 8l3 3 3-3"/></svg>
+            Load
+        </button>
+        <button class="btn btn-primary btn-sm" id="btnSave">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3h8l2 2v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3z"/><path d="M6 3v4h4V3"/><rect x="5" y="10" width="6" height="2" rx=".5"/></svg>
+            Save
+        </button>
+        <button class="btn btn-success btn-sm" id="btnExportSVG">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M6 8h4M8 6v4"/></svg>
+            SVG
+        </button>
+        <button class="btn btn-success btn-sm" id="btnExportPNG">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="6" cy="7" r="1.5"/><path d="M14 11l-3-3-7 6"/></svg>
+            PNG
+        </button>
+    </div>
+</header>
+
+<!-- ═══ Sidebar ═══ -->
+<aside id="sidebar">
+    <!-- Tools -->
+    <div class="sidebar-section">
+        <div class="sidebar-title">Tools</div>
+        <div class="tools-row">
+            <button class="tool-btn active" data-tool="select" title="Select & Move (V)">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 2l9 7-4.5.8L6.5 14z"/></svg>
+                Select
+            </button>
+            <button class="tool-btn" data-tool="arrow" title="Draw Arrow (A)">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15L15 3m0 0h-5m5 0v5"/></svg>
+                Arrow
+            </button>
+            <button class="tool-btn" data-tool="pan" title="Pan Canvas (Space)">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2v14M2 9h14M5 5L2 9l3 4M13 5l3 4-3 4"/></svg>
+                Pan
+            </button>
+        </div>
+    </div>
+
+    <!-- Cell Palette -->
+    <div class="sidebar-section" id="paletteSection">
+        <div class="sidebar-title" style="display:flex;justify-content:space-between;align-items:center">
+            Cell Palette
+            <button class="btn btn-tag btn-primary" id="btnAddType">+ New Type</button>
+        </div>
+        <div class="palette-grid" id="paletteGrid">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+
+    <!-- Properties Panel -->
+    <div class="sidebar-section props-panel" id="propsPanel">
+        <h3>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 2.5a2 2 0 0 1 0 2.83l-8 8L2 14l.67-2.5 8-8a2 2 0 0 1 2.83 0z"/></svg>
+            Cell Properties
+        </h3>
+        <div class="form-group">
+            <label>Label</label>
+            <input id="propLabel" type="text" placeholder="Enter label…">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Shape</label>
+                <select id="propShape">
+                    <option value="rectangle">Rectangle</option>
+                    <option value="rounded">Rounded</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="circle">Circle</option>
+                    <option value="hexagon">Hexagon</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Font Size</label>
+                <input id="propFontSize" type="number" min="8" max="48" value="14">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Header Color</label>
+            <div class="color-swatches" id="colorSwatches">
+                <button class="swatch active" data-color="#4285F4" style="background:#4285F4" title="Blue"></button>
+                <button class="swatch" data-color="#1967D2" style="background:#1967D2" title="Dark Blue"></button>
+                <button class="swatch" data-color="#34A853" style="background:#34A853" title="Green"></button>
+                <button class="swatch" data-color="#0D652D" style="background:#0D652D" title="Dark Green"></button>
+                <button class="swatch" data-color="#FA7B17" style="background:#FA7B17" title="Orange"></button>
+                <button class="swatch" data-color="#EA4335" style="background:#EA4335" title="Red"></button>
+                <button class="swatch" data-color="#A142F4" style="background:#A142F4" title="Purple"></button>
+                <button class="swatch" data-color="#7B1FA2" style="background:#7B1FA2" title="Dark Purple"></button>
+                <button class="swatch" data-color="#24C1E0" style="background:#24C1E0" title="Teal"></button>
+                <button class="swatch" data-color="#F538A0" style="background:#F538A0" title="Pink"></button>
+                <button class="swatch" data-color="#5F6368" style="background:#5F6368" title="Grey"></button>
+                <button class="swatch" data-color="#202124" style="background:#202124" title="Black"></button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+                <input id="propColor" type="color" value="#4285F4" style="width:36px;height:30px;padding:2px;flex-shrink:0">
+                <span style="font-size:11px;color:var(--text-dim)">Custom</span>
+            </div>
+            <input id="propTextColor" type="hidden" value="#FFFFFF">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Width (cells)</label>
+                <input id="propW" type="number" min="1" max="20" value="2">
+            </div>
+            <div class="form-group">
+                <label>Height (cells)</label>
+                <input id="propH" type="number" min="1" max="20" value="2">
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-primary btn-sm" id="propApply" style="flex:1">Apply</button>
+            <button class="btn btn-danger btn-sm" id="propDelete">Delete</button>
+        </div>
+    </div>
+
+    <!-- Arrow Properties Panel -->
+    <div class="sidebar-section props-panel" id="arrowPropsPanel">
+        <h3>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15L15 3m0 0h-5m5 0v5"/></svg>
+            Arrow Properties
+        </h3>
+        <div class="form-group">
+            <label>Color</label>
+            <input id="arrowColor" type="color" value="#5F6368">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Style</label>
+                <select id="arrowStyle">
+                    <option value="solid">Solid</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dotted">Dotted</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Thickness</label>
+                <input id="arrowThickness" type="number" min="1" max="8" value="2">
+            </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-dim);margin:8px 0">Double-click a segment to add a bend point. Drag blue handles to reshape.</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-primary btn-sm" id="arrowApply" style="flex:1">Apply</button>
+            <button class="btn btn-outline btn-sm" id="arrowClearWp">Reset Path</button>
+            <button class="btn btn-danger btn-sm" id="arrowDelete">Delete</button>
+        </div>
+    </div>
+
+    <!-- Groups -->
+    <div class="sidebar-section">
+        <div class="sidebar-title">Groups</div>
+        <button class="btn btn-outline btn-sm" id="btnGroup" style="width:100%" disabled>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/><path d="M7 4h4v4"/></svg>
+            Group Selected Cells
+        </button>
+        <div id="groupList" style="margin-top:10px"></div>
+    </div>
+</aside>
+
+<!-- ═══ Canvas ═══ -->
+<div id="canvas-area">
+    <canvas id="grid-canvas"></canvas>
+    <div class="selection-rect" id="selectionRect" style="display:none"></div>
+</div>
+
+<!-- ═══ Statusbar ═══ -->
+<div id="statusbar">
+    <span class="status-item" id="statusCoords">0, 0</span>
+    <span class="status-item" id="statusZoom">100%</span>
+    <span class="status-item" id="statusCells">0 cells</span>
+    <span class="status-item" id="statusMode">Select</span>
+</div>
+
+<!-- ═══ Tooltip ═══ -->
+<div class="canvas-tooltip" id="canvasTooltip"></div>
+
+<!-- ═══ Context Menu ═══ -->
+<div class="context-menu" id="contextMenu">
+    <button class="ctx-item" data-action="edit">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 2.5a2 2 0 0 1 0 2.83l-8 8L2 14l.67-2.5 8-8a2 2 0 0 1 2.83 0z"/></svg>
+        Edit Cell
+    </button>
+    <button class="ctx-item" data-action="duplicate">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M3 11V4a1 1 0 0 1 1-1h7"/></svg>
+        Duplicate
+    </button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item danger" data-action="delete">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h10M6 5V3h4v2M5 5v8a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V5"/></svg>
+        Delete
+    </button>
+</div>
+
+<!-- ═══ Modal: Load ═══ -->
+<div class="modal-overlay" id="modalLoad">
+    <div class="modal">
+        <h2>Load Roadmap</h2>
+        <ul class="roadmap-list" id="roadmapList"></ul>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="document.getElementById('modalLoad').classList.remove('open')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Modal: Add Cell Type ═══ -->
+<div class="modal-overlay" id="modalAddType">
+    <div class="modal">
+        <h2>Create Cell Type</h2>
+        <div class="form-group">
+            <label>Name</label>
+            <input id="ctName" type="text" placeholder="e.g. Milestone">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Shape</label>
+                <select id="ctShape">
+                    <option value="rectangle">Rectangle</option>
+                    <option value="rounded">Rounded</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="circle">Circle</option>
+                    <option value="hexagon">Hexagon</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Shortcut Key</label>
+                <input id="ctShortcut" type="text" maxlength="1" placeholder="e.g. M" style="text-transform:uppercase">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Fill Color</label>
+                <input id="ctColor" type="color" value="#4285F4">
+            </div>
+            <div class="form-group">
+                <label>Text Color</label>
+                <input id="ctTextColor" type="color" value="#FFFFFF">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Width (cells)</label>
+                <input id="ctW" type="number" min="1" max="20" value="3">
+            </div>
+            <div class="form-group">
+                <label>Height (cells)</label>
+                <input id="ctH" type="number" min="1" max="20" value="2">
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="document.getElementById('modalAddType').classList.remove('open')">Cancel</button>
+            <button class="btn btn-primary" id="btnSaveType">Create Type</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Modal: Help / Usage ═══ -->
+<div class="modal-overlay" id="modalHelp">
+    <div class="modal" style="max-width:600px">
+        <h2>How to Use Roadmap Builder</h2>
+        <div class="usage-content">
+            <h3>🎯 Getting Started</h3>
+            <p>Create cell types in the palette (sidebar), then drag them onto the canvas to build your roadmap. Click <strong>Save</strong> to persist to the database.</p>
+
+            <h3>🖱️ Canvas Interactions</h3>
+            <p><strong>Drag from palette</strong> — drop a cell type onto the grid.<br>
+            <strong>Click a cell</strong> — select it; properties appear in the sidebar.<br>
+            <strong>Drag a cell</strong> — move it on the grid (snaps to grid).<br>
+            <strong>Right-click a cell</strong> — context menu (edit, duplicate, delete).<br>
+            <strong>Hover over a cell</strong> — tooltip shows label and info.<br>
+            <strong>Shift+click</strong> — add/remove cells from multi-selection.<br>
+            <strong>Drag on empty space</strong> — selection rectangle for multi-select.</p>
+
+            <h3>🔗 Drawing Arrows</h3>
+            <p>Switch to <strong>Arrow</strong> mode (sidebar or press <kbd>A</kbd>). Click a source cell, then click a target cell. An orthogonal arrow is routed between them automatically.</p>
+
+            <h3>📦 Grouping</h3>
+            <p>Select multiple cells (Shift+click or drag-select), then click <strong>Group Selected Cells</strong>. Groups appear as colored regions behind the cells.</p>
+
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            <p><kbd>V</kbd> Select mode &nbsp; <kbd>A</kbd> Arrow mode &nbsp; <kbd>Space</kbd>+drag Pan<br>
+            <kbd>Delete</kbd> / <kbd>Backspace</kbd> Delete selected &nbsp; <kbd>Ctrl+S</kbd> Save<br>
+            <kbd>Ctrl+D</kbd> Duplicate selected &nbsp; <kbd>Escape</kbd> Deselect<br>
+            Custom keys — assign a shortcut to a cell type, then press that key and click the canvas to place it.</p>
+
+            <h3>💾 Save & Load</h3>
+            <p>Click <strong>Save</strong> to store your roadmap (uses the name in the top bar). Click <strong>Load</strong> to open a previously saved roadmap.</p>
+
+            <h3>📤 Export</h3>
+            <p>Click <strong>SVG</strong> or <strong>PNG</strong> to download your roadmap as a clean vector or raster image.</p>
+
+            <h3>🎨 Zoom & Pan</h3>
+            <p><strong>Scroll wheel</strong> to zoom in/out. <strong>Middle-click drag</strong> or <strong>Space+drag</strong> to pan. Pinch gestures also work on trackpads.</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('modalHelp').classList.remove('open')">Got It!</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Toast ═══ -->
+<div class="toast" id="toast"></div>
+
+<script src="/static/grid.js"></script>
+<script src="/static/interactions.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
